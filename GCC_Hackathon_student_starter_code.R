@@ -18,13 +18,15 @@
 #   5. Preview the data
 #   6. Inspect the data structure
 #   7. Select relevant columns
-#   8. Clean data (missing & empty values)
-#   9. Remove duplicates
-#  10. Transform data
-#  11. Analyze data
-#  12. Visualize number of trees by zip_city
-#  13. Visualize tree species by zip_city
-#  14.
+#   8. See the entries in a column 
+#   9. Display the entries in column
+#  10. Cleaning the data
+#  11. Remove duplicates
+#  12. Transform data
+#  13. Analyze data
+#  14. 14: Save to file
+#  15. Visualize number of trees by zip_city
+#  16. Visualize tree species by zip_city
 
 ##############################################################################
 # Step 1 - Prepare a clean R session
@@ -191,7 +193,7 @@ df_selected <- df %>%
 ##############################################################################
 
 cat("\n=====================================\n")
-cat("Step 8. Let's see the entries in column zip_city using head\n")
+cat("Step 8. Let's see the entries in column zip_city\n")
 cat("=====================================\n")
 
 vc_zip_city <- df_selected %>%
@@ -205,7 +207,7 @@ vc_zip_city <- df_selected %>%
 ##############################################################################
 
 cat("\n=====================================\n")
-cat("Step 9. Let's see the entries in column zip_city using for loop\n")
+cat("Step 9. Display the entries in column zip_city using for loop\n")
 cat("=====================================\n")
 
 for (i in seq_along(vc_zip_city)){
@@ -374,7 +376,7 @@ if (!dir.exists(output_dir)) {
 ##############################################################################
 
 cat("\n=====================================\n")
-cat("Step 14: Visualizing trees by zip_city \n")
+cat("Step 14: Save to file \n")
 cat("===================================== \n")
 
 write_csv(trees_by_zip, file.path(output_dir, "trees_by_zip.csv"))
@@ -414,7 +416,7 @@ chart_file <- file.path(output_dir, "trees_by_zip.png")
 # Save the plot using ggplot
 ggsave(chart_file, plot = plot_trees_by_zip, width = 8, height = 6, dpi = 300)
 
-message("Saved file to: ", chart_file)
+message("Saved chart file to: ", chart_file)
 
 ##############################################################################
 # Step 16 - Visualize tree species by zip_city
@@ -440,7 +442,7 @@ chart_file <- file.path(output_dir, "plot_trees_by_zip_species.png")
 
 # Save the plot using ggplot
 ggsave(chart_file, plot = plot_trees_by_zip_species, width = 8, height = 6, dpi = 300)
-message("Saved file to: ", chart_file)
+message("Saved chart file to: ", chart_file)
 
 cat("\n=====================================\n")
 cat("Script Completed Successfully!\n")
